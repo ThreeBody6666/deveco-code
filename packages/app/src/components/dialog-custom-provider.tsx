@@ -21,6 +21,7 @@ import {
   validateCustomProvider,
 } from "./dialog-custom-provider-form"
 import { DialogSelectProvider } from "./dialog-select-provider"
+import "./dialog-custom-provider.css"
 
 type Props = {
   back?: "providers" | "close"
@@ -160,97 +161,122 @@ export function DialogCustomProvider(props: Props) {
     if (saveMutation.isPending) return
 
     const result = validate()
-    if (!result) return
+    if (!result) {
+      if (e.currentTarget instanceof HTMLFormElement) {
+        e.currentTarget.querySelector<HTMLInputElement>('input[aria-invalid="true"]')?.focus()
+      }
+      return
+    }
     saveMutation.mutate(result)
   }
 
   return (
     <Dialog
+      size="large"
+      class="custom-provider-dialog"
       title={
-        <IconButton
-          tabIndex={-1}
-          icon="arrow-left"
-          variant="ghost"
-          onClick={goBack}
-          aria-label={language.t("common.goBack")}
-        />
+        <span class="custom-provider-heading">
+          <IconButton
+            type="button"
+            icon="arrow-left"
+            variant="ghost"
+            onClick={goBack}
+            aria-label={language.t("common.goBack")}
+          />
+          <ProviderIcon id="synthetic" class="custom-provider-heading-icon" />
+          <span>{language.t("provider.custom.title")}</span>
+        </span>
       }
       transition
     >
-      <div class="flex flex-col gap-6 px-2.5 pb-3 overflow-y-auto max-h-[60vh]">
-        <div class="px-2.5 flex gap-4 items-center">
-          <ProviderIcon id="synthetic" class="size-5 shrink-0 icon-strong-base" />
-          <div class="text-16-medium text-text-strong">{language.t("provider.custom.title")}</div>
-        </div>
-
-        <form onSubmit={save} class="px-2.5 pb-6 flex flex-col gap-6">
-          <p class="text-14-regular text-text-base">
+      <form onSubmit={save} class="custom-provider-form">
+        <div class="custom-provider-scroll">
+          <p class="custom-provider-description">
             {language.t("provider.custom.description.prefix")}
-            <Link href="https://opencode.ai/docs/providers/#custom-provider" tabIndex={-1}>
+            <Link href="https://opencode.ai/docs/providers/#custom-provider">
               {language.t("provider.custom.description.link")}
             </Link>
             {language.t("provider.custom.description.suffix")}
           </p>
 
-          <div class="flex flex-col gap-4">
-            <TextField
-              autofocus
-              label={language.t("provider.custom.field.providerID.label")}
-              placeholder={language.t("provider.custom.field.providerID.placeholder")}
-              description={language.t("provider.custom.field.providerID.description")}
-              value={form.providerID}
-              onChange={(v) => setField("providerID", v)}
-              disabled={Boolean(props.provider)}
-              validationState={form.err.providerID ? "invalid" : undefined}
-              error={form.err.providerID}
-            />
-            <TextField
-              label={language.t("provider.custom.field.name.label")}
-              placeholder={language.t("provider.custom.field.name.placeholder")}
-              value={form.name}
-              onChange={(v) => setField("name", v)}
-              validationState={form.err.name ? "invalid" : undefined}
-              error={form.err.name}
-            />
-            <TextField
-              label={language.t("provider.custom.field.baseURL.label")}
-              placeholder={language.t("provider.custom.field.baseURL.placeholder")}
-              value={form.baseURL}
-              onChange={(v) => setField("baseURL", v)}
-              validationState={form.err.baseURL ? "invalid" : undefined}
-              error={form.err.baseURL}
-            />
-            <TextField
-              label={language.t("provider.custom.field.apiKey.label")}
-              placeholder={language.t("provider.custom.field.apiKey.placeholder")}
-              description={language.t("provider.custom.field.apiKey.description")}
-              value={form.apiKey}
-              onChange={(v) => setField("apiKey", v)}
-            />
+          <div class="custom-provider-details">
+            <div class="custom-provider-field">
+              <TextField
+                autofocus={!props.provider}
+                label={language.t("provider.custom.field.providerID.label")}
+                placeholder={language.t("provider.custom.field.providerID.placeholder")}
+                description={language.t("provider.custom.field.providerID.description")}
+                value={form.providerID}
+                onChange={(v) => setField("providerID", v)}
+                disabled={Boolean(props.provider)}
+                validationState={form.err.providerID ? "invalid" : undefined}
+                error={form.err.providerID}
+                spellcheck={false}
+                autocapitalize="off"
+              />
+            </div>
+            <div class="custom-provider-field">
+              <TextField
+                autofocus={Boolean(props.provider)}
+                label={language.t("provider.custom.field.name.label")}
+                placeholder={language.t("provider.custom.field.name.placeholder")}
+                value={form.name}
+                onChange={(v) => setField("name", v)}
+                validationState={form.err.name ? "invalid" : undefined}
+                error={form.err.name}
+              />
+            </div>
+            <div class="custom-provider-field custom-provider-field-wide">
+              <TextField
+                label={language.t("provider.custom.field.baseURL.label")}
+                placeholder={language.t("provider.custom.field.baseURL.placeholder")}
+                value={form.baseURL}
+                onChange={(v) => setField("baseURL", v)}
+                validationState={form.err.baseURL ? "invalid" : undefined}
+                error={form.err.baseURL}
+                spellcheck={false}
+                autocapitalize="off"
+              />
+            </div>
+            <div class="custom-provider-field custom-provider-field-wide">
+              <TextField
+                label={language.t("provider.custom.field.apiKey.label")}
+                placeholder={language.t("provider.custom.field.apiKey.placeholder")}
+                description={language.t("provider.custom.field.apiKey.description")}
+                value={form.apiKey}
+                onChange={(v) => setField("apiKey", v)}
+                type="password"
+                autocomplete="new-password"
+                spellcheck={false}
+                autocapitalize="off"
+              />
+            </div>
           </div>
 
-          <div class="flex flex-col gap-3">
-            <label class="text-12-medium text-text-weak">{language.t("provider.custom.models.label")}</label>
-            <p class="text-12-regular text-text-weak">{language.t("provider.custom.models.limits.description")}</p>
+          <section class="custom-provider-section">
+            <div class="custom-provider-section-heading">
+              <h3>{language.t("provider.custom.models.label")}</h3>
+              <p>{language.t("provider.custom.models.limits.description")}</p>
+            </div>
             <For each={form.models}>
               {(m, i) => (
-                <div class="flex flex-col gap-2 rounded-lg border border-border-weak p-3" data-row={m.row}>
-                  <div class="flex gap-2 items-start">
-                    <div class="flex-1 min-w-0">
+                <div class="custom-provider-model-card" data-row={m.row}>
+                  <div class="custom-provider-model-identity">
+                    <div class="custom-provider-field">
                       <TextField
                         label={language.t("provider.custom.models.id.label")}
-                        hideLabel
                         placeholder={language.t("provider.custom.models.id.placeholder")}
                         value={m.id}
                         onChange={(v) => setModel(i(), "id", v)}
                         validationState={m.err.id ? "invalid" : undefined}
                         error={m.err.id}
+                        spellcheck={false}
+                        autocapitalize="off"
                       />
                     </div>
-                    <div class="flex-1 min-w-0">
+                    <div class="custom-provider-field">
                       <TextField
                         label={language.t("provider.custom.models.name.label")}
-                        hideLabel
                         placeholder={language.t("provider.custom.models.name.placeholder")}
                         value={m.name}
                         onChange={(v) => setModel(i(), "name", v)}
@@ -262,14 +288,14 @@ export function DialogCustomProvider(props: Props) {
                       type="button"
                       icon="trash"
                       variant="ghost"
-                      class="mt-1.5"
+                      class="custom-provider-remove"
                       onClick={() => removeModel(i())}
                       disabled={form.models.length <= 1}
                       aria-label={language.t("provider.custom.models.remove")}
                     />
                   </div>
-                  <div class="flex gap-2 items-start">
-                    <div class="flex-1 min-w-0">
+                  <div class="custom-provider-model-limits">
+                    <div class="custom-provider-field">
                       <TextField
                         label={language.t("provider.custom.models.contextWindow.label")}
                         placeholder={language.t("provider.custom.models.contextWindow.placeholder")}
@@ -279,7 +305,7 @@ export function DialogCustomProvider(props: Props) {
                         error={m.err.contextWindow}
                       />
                     </div>
-                    <div class="flex-1 min-w-0">
+                    <div class="custom-provider-field">
                       <TextField
                         label={language.t("provider.custom.models.maxOutput.label")}
                         placeholder={language.t("provider.custom.models.maxOutput.placeholder")}
@@ -293,20 +319,28 @@ export function DialogCustomProvider(props: Props) {
                 </div>
               )}
             </For>
-            <Button type="button" size="small" variant="secondary" icon="plus-small" onClick={addModel} class="self-start">
+            <Button
+              type="button"
+              size="small"
+              variant="secondary"
+              icon="plus-small"
+              onClick={addModel}
+              class="custom-provider-add"
+            >
               {language.t("provider.custom.models.add")}
             </Button>
-          </div>
+          </section>
 
-          <div class="flex flex-col gap-3">
-            <label class="text-12-medium text-text-weak">{language.t("provider.custom.headers.label")}</label>
+          <section class="custom-provider-section">
+            <div class="custom-provider-section-heading">
+              <h3>{language.t("provider.custom.headers.label")}</h3>
+            </div>
             <For each={form.headers}>
               {(h, i) => (
-                <div class="flex gap-2 items-start" data-row={h.row}>
-                  <div class="flex-1">
+                <div class="custom-provider-header-row" data-row={h.row}>
+                  <div class="custom-provider-field">
                     <TextField
                       label={language.t("provider.custom.headers.key.label")}
-                      hideLabel
                       placeholder={language.t("provider.custom.headers.key.placeholder")}
                       value={h.key}
                       onChange={(v) => setHeader(i(), "key", v)}
@@ -314,10 +348,9 @@ export function DialogCustomProvider(props: Props) {
                       error={h.err.key}
                     />
                   </div>
-                  <div class="flex-1">
+                  <div class="custom-provider-field">
                     <TextField
                       label={language.t("provider.custom.headers.value.label")}
-                      hideLabel
                       placeholder={language.t("provider.custom.headers.value.placeholder")}
                       value={h.value}
                       onChange={(v) => setHeader(i(), "value", v)}
@@ -329,7 +362,7 @@ export function DialogCustomProvider(props: Props) {
                     type="button"
                     icon="trash"
                     variant="ghost"
-                    class="mt-1.5"
+                    class="custom-provider-remove"
                     onClick={() => removeHeader(i())}
                     disabled={form.headers.length <= 1}
                     aria-label={language.t("provider.custom.headers.remove")}
@@ -337,22 +370,28 @@ export function DialogCustomProvider(props: Props) {
                 </div>
               )}
             </For>
-            <Button type="button" size="small" variant="ghost" icon="plus-small" onClick={addHeader} class="self-start">
+            <Button
+              type="button"
+              size="small"
+              variant="ghost"
+              icon="plus-small"
+              onClick={addHeader}
+              class="custom-provider-add"
+            >
               {language.t("provider.custom.headers.add")}
             </Button>
-          </div>
+          </section>
+        </div>
 
-          <Button
-            class="w-auto self-start"
-            type="submit"
-            size="large"
-            variant="primary"
-            disabled={saveMutation.isPending}
-          >
+        <div class="custom-provider-footer">
+          <Button type="button" size="large" variant="ghost" onClick={() => dialog.close()}>
+            {language.t("common.cancel")}
+          </Button>
+          <Button type="submit" size="large" variant="primary" disabled={saveMutation.isPending}>
             {saveMutation.isPending ? language.t("common.saving") : language.t("common.submit")}
           </Button>
-        </form>
-      </div>
+        </div>
+      </form>
     </Dialog>
   )
 }

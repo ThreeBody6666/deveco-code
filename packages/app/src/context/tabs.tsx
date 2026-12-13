@@ -165,7 +165,7 @@ export const { use: useTabs, provider: TabsProvider } = createSimpleContext({
         })
         removeDraftPersisted(draftID)
       },
-      removeTab: (index: number) => {
+      removeTab: (index: number, options?: { keepCurrent: boolean }) => {
         const tab = store[index]
         if (!tab) return
         const key = tabKey(tab)
@@ -178,7 +178,8 @@ export const { use: useTabs, provider: TabsProvider } = createSimpleContext({
               tabs.splice(index, 1)
             }),
           )
-          if (recent.key === key) setRecentKey(nextTab && tabKey(nextTab))
+          if (recentKey() === key) setRecentKey(nextTab && tabKey(nextTab))
+          if (options?.keepCurrent) return
           if (nextTab) navigateTab(nextTab)
           else navigate("/")
         }).finally(() => closing.delete(key))

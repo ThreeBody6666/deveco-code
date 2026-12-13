@@ -1,0 +1,82 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-12-13",
+  "scope": {
+    "platform": "windows-desktop",
+    "mobileIncluded": false
+  },
+  "build": {
+    "version": "1.17.32",
+    "rendererMain": "renderer/assets/main-DK3apIQx.js",
+    "browserBuildPassed": true,
+    "electronBuildPassed": true,
+    "sourceTreeSha256": "E55D76FA722CF1A39244AF18217BD34B9DFAC2812EED25CA375634C2993F4FCF",
+    "sourceFileCount": 1607,
+    "sourceBytes": 103759061
+  },
+  "checks": {
+    "appTypecheck": "passed",
+    "desktopTypecheck": "passed",
+    "unitTests": {
+      "passed": 40,
+      "failed": 0
+    },
+    "desktopRegression": {
+      "passed": 26,
+      "total": 26
+    },
+    "visualScenarios": {
+      "passed": 13,
+      "total": 13
+    }
+  },
+  "performance": {
+    "cachedRepaint": {
+      "baselineFirstCorrectMs": 17.7,
+      "finalFirstCorrectMs": 18.5,
+      "finalBlankSamples": 0,
+      "finalWrongDestinationSamples": 0,
+      "finalMaxBottomErrorPx": 0
+    },
+    "coldSessionSwitch": {
+      "baselineMedianMs": 43.9,
+      "finalMedianMs": 41.3,
+      "finalBlankSamples": 0,
+      "finalWrongDestinationSamples": 0
+    },
+    "hotSessionSwitch": {
+      "baselineMedianMs": 19.8,
+      "finalMedianMs": 16.1,
+      "finalBlankSamples": 0,
+      "finalWrongDestinationSamples": 0
+    },
+    "streaming": {
+      "cpuThrottle": 30,
+      "historyTurns": 320,
+      "deliveredDeltas": 160,
+      "pendingDeltas": 0,
+      "blankSamples": 0,
+      "bottomDriftTransitions": 0,
+      "rowReplaced": false,
+      "markdownReplaced": false,
+      "baselineCompletionMs": 184649.9,
+      "finalCompletionMs": 192839.9
+    }
+  },
+  "installation": {
+    "status": "installed-and-verified",
+    "version": "1.17.32",
+    "applicationPath": "E:\\finish\\DevEco Code",
+    "installedTreeSha256": "E55D76FA722CF1A39244AF18217BD34B9DFAC2812EED25CA375634C2993F4FCF",
+    "installedFileCount": 1607,
+    "installedBytes": 103759061,
+    "sourceAndInstalledTreesMatch": true,
+    "nativeExecutableUnchanged": true,
+    "nativeExecutableVersion": "1.17.25",
+    "packageVersionSynchronized": true,
+    "developmentServicesUnchanged": true,
+    "rollbackBackup": "E:\\finish\\.deveco-backups\\out-backup-2026-12-13T06-19-41-039Z",
+    "applicationStartedAfterInstall": false
+  },
+  "manualFollowUp": "No native Electron-window smoke test was run after installation."
+}

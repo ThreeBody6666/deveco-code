@@ -83,7 +83,7 @@ function Section(props: {
   const [open, setOpen] = createSignal(props.defaultOpen ?? true)
   const contentId = createUniqueId()
   return (
-    <div class="rounded-lg border border-[var(--v2-border-border-muted)] bg-[var(--v2-background-bg-layer-01)]/60 backdrop-blur-[8px] shadow-[var(--v2-elevation-raised)] overflow-hidden">
+    <div data-component="workspace-summary-section" class="rounded-lg border border-[var(--v2-border-border-muted)] bg-[var(--v2-background-bg-layer-01)]/60 backdrop-blur-[8px] shadow-[var(--v2-elevation-raised)] overflow-hidden">
       <div class="flex items-center gap-1.5 pl-1.5 pr-2 h-9">
         <button
           type="button"
@@ -394,7 +394,7 @@ function formatTokens(n: number): string {
 
 export function SessionSummaryTab(props: { todos?: () => Todo[] }) {
   return (
-    <div class="flex flex-col gap-2.5 p-2.5 h-full overflow-y-auto">
+    <div data-component="workspace-summary" class="flex flex-col gap-2.5 p-2.5 h-full overflow-y-auto">
       <Show when={props.todos}>
         <TodoSection todos={props.todos!} />
       </Show>

@@ -1,0 +1,33 @@
+.workspace-sidebar-resize {
+  position: absolute;
+  z-index: 4;
+  inset-block: 14px 24px;
+  left: calc(var(--workspace-sidebar-width) - 5px);
+  width: 10px;
+  cursor: col-resize;
+  touch-action: none;
+  outline: none;
+}
+
+.workspace-sidebar-resize::before {
+  position: absolute;
+  inset: 0 4px;
+  border-radius: 2px;
+  background: var(--workspace-focus);
+  opacity: 0;
+  content: "";
+}
+
+.workspace-sidebar-resize:hover::before {
+  opacity: 0.45;
+}
+
+.workspace-sidebar-resize:is(:active, :focus-visible)::before {
+  opacity: 1;
+}
+
+@media (max-width: 760px) {
+  .workspace-sidebar-resize {
+    display: none;
+  }
+}

@@ -29,8 +29,8 @@ describe("settings sidebar layout", () => {
   test("switches settings navigation to a compact horizontal rail on narrow screens", () => {
     const responsive = css.slice(css.indexOf("@media (max-width: 760px)"))
 
-    expect(responsive).toContain('data-orientation="vertical"] {\n    flex-direction: column')
-    expect(responsive).toContain('data-slot="tabs-v2-list"] {\n    width: 100%')
+    expect(responsive).toContain('data-orientation="horizontal"] {\n    flex-direction: column')
+    expect(responsive).toContain('data-slot="tabs-v2-list"] {\n    width: calc(100% - 52px)')
     expect(responsive).toContain("overflow-x: auto")
     expect(responsive).toContain("scrollbar-width: none")
     expect(responsive).toContain("border-right: 0")

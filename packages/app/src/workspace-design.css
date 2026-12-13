@@ -1,0 +1,117 @@
+:root {
+  --workspace-canvas: var(--v2-background-bg-base);
+  --workspace-surface: var(--v2-background-bg-base);
+  --workspace-sidebar: var(--v2-background-bg-deep);
+  --workspace-raised: var(--v2-background-bg-layer-01);
+  --workspace-ink: var(--v2-text-text-base);
+  --workspace-muted: var(--v2-text-text-muted);
+  --workspace-faint: var(--v2-text-text-faint);
+  --workspace-line: var(--v2-border-border-muted);
+  --workspace-hover: var(--v2-overlay-simple-overlay-hover);
+  --workspace-selected: var(--v2-background-bg-layer-02);
+  --workspace-focus: var(--v2-border-border-focus);
+  --workspace-accent: var(--v2-background-bg-accent);
+  --workspace-shadow: 0 4px 20px color-mix(in srgb, var(--workspace-ink) 6%, transparent);
+  --workspace-radius: 14px;
+  --workspace-sidebar-width: clamp(224px, 19vw, 268px);
+  --workspace-action: var(--workspace-ink);
+  --workspace-action-text: var(--workspace-canvas);
+  --workspace-edge: color-mix(in srgb, var(--workspace-ink) 15%, var(--workspace-surface));
+  --workspace-composer-shadow: 0 2px 4px #10182706, 0 10px 30px #10182709;
+}
+
+:root[data-theme="oc-2"][data-color-scheme="light"] {
+  --workspace-canvas: #fff;
+  --workspace-surface: #fff;
+  --workspace-sidebar: #f3f5f9;
+  --workspace-raised: #f7f8fb;
+  --workspace-ink: #1e2330;
+  --workspace-muted: #555f71;
+  --workspace-faint: #70798a;
+  --workspace-line: #e5e8ef;
+  --workspace-hover: #e9edf4;
+  --workspace-selected: #e4e8fa;
+  --workspace-accent: #495acb;
+  --workspace-focus: #6272e2;
+  --workspace-shadow: 0 2px 5px #1f2e4906, 0 7px 24px #1f2e4905;
+}
+
+:root[data-theme="oc-2"][data-color-scheme="dark"] {
+  --workspace-canvas: #191b21;
+  --workspace-surface: #23262f;
+  --workspace-sidebar: #121419;
+  --workspace-raised: #21242c;
+  --workspace-ink: #eceef6;
+  --workspace-muted: #b3bacb;
+  --workspace-faint: #929bad;
+  --workspace-line: #2e323c;
+  --workspace-hover: #22262f;
+  --workspace-selected: #292f49;
+  --workspace-accent: #acb9ff;
+  --workspace-focus: #97a6fd;
+  --workspace-shadow: 0 3px 18px #0002;
+  --workspace-composer-shadow: 0 4px 16px #0002, 0 12px 28px #0001;
+}
+
+[data-component="workspace-shell"][data-design="v2"],
+.session-navigation-drawer {
+  --font-family-text: var(--workspace-font, var(--font-family-sans));
+  --v2-font-family-sans: var(--font-family-text);
+  font-family: var(--font-family-text);
+}
+
+[data-component="workspace-shell"][data-design="v2"],
+[data-component="workspace-shell"][data-design="v2"] [data-slot="workspace-main"] {
+  background: var(--workspace-sidebar);
+}
+
+[data-component="workspace-shell"][data-design="v2"] .workspace-session-sidebar + [data-slot="workspace-main"],
+.home-surface {
+  margin: 0 10px 10px 0;
+  border: 1px solid var(--workspace-line);
+  border-radius: var(--workspace-radius);
+  background: var(--workspace-canvas);
+  box-shadow: var(--workspace-shadow);
+}
+
+.workspace-mark {
+  position: relative;
+  display: inline-block;
+  flex: none;
+  width: 21px;
+  aspect-ratio: 1;
+}
+
+.workspace-mark::before,
+.workspace-mark::after {
+  position: absolute;
+  inset: 7% 5% 7% 10%;
+  border-radius: 28% 65% 65% 28%;
+  transform: skewX(-10deg);
+  content: "";
+}
+
+.workspace-mark::before {
+  background: linear-gradient(135deg, #91defa, #4d94fc 35%, #4445dc 72%, #7237d6);
+}
+
+.workspace-mark::after {
+  inset: 26% 28% 26% 24%;
+  border-radius: 20%;
+  background: linear-gradient(140deg, white 32%, #cbdeff 90%);
+  clip-path: polygon(0 0, 35% 0, 88% 50%, 35% 100%, 0 100%, 52% 50%);
+}
+
+.workspace-mark-large {
+  width: 56px;
+  filter: drop-shadow(0 6px 10px #4952dc29);
+}
+
+@media (max-width: 760px) {
+  .home-surface {
+    margin: 0;
+    border: 0;
+    border-radius: 0;
+    box-shadow: none;
+  }
+}

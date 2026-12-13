@@ -100,6 +100,9 @@ const ProjectTile = (props: {
         aria-label={displayName(props.project)}
         data-action="project-switch"
         data-project={base64Encode(props.project.worktree)}
+        data-selected={props.selected()}
+        data-active={props.active()}
+        aria-pressed={props.selected()}
         classList={{
           "flex items-center justify-center size-10 p-1 rounded-lg overflow-hidden transition-colors cursor-default": true,
           "bg-transparent border-2 border-icon-strong-base hover:bg-surface-base-hover": props.selected(),

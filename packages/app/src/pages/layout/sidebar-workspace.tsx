@@ -96,13 +96,13 @@ const WorkspaceHeader = (props: {
   setEditor: WorkspaceSidebarContext["setEditor"]
   projectId?: string
 }): JSX.Element => (
-  <div class="flex items-center gap-1 min-w-0 flex-1">
+  <div data-slot="workspace-heading" class="flex items-center gap-1 min-w-0 flex-1">
     <div class="flex items-center justify-center shrink-0 size-6">
       <Show when={props.busy()} fallback={<Icon name="branch" size="small" />}>
         <Spinner class="size-[15px]" />
       </Show>
     </div>
-    <span class="text-14-medium text-text-base shrink-0">
+    <span data-slot="workspace-kind" class="text-14-medium text-text-base shrink-0">
       {props.local() ? props.language.t("workspace.type.local") : props.language.t("workspace.type.sandbox")} :
     </span>
     <Show
@@ -155,6 +155,8 @@ const WorkspaceActions = (props: {
   navigateToNewSession: () => void
 }): JSX.Element => (
   <div
+    data-slot="workspace-actions"
+    data-visible={props.menuOpen() || props.touch()}
     class="absolute right-1 top-1/2 -translate-y-1/2 flex items-center gap-0.5 transition-opacity"
     classList={{
       "opacity-100 pointer-events-auto": props.menuOpen(),
@@ -244,7 +246,7 @@ const WorkspaceSessionList = (props: {
   loadMore: () => Promise<void>
   language: ReturnType<typeof useLanguage>
 }): JSX.Element => (
-  <nav class="flex flex-col gap-1">
+  <nav data-slot="sidebar-session-list" class="flex flex-col gap-1">
     <Show when={props.showNew()}>
       <NewSessionItem
         slug={props.slug()}
@@ -375,6 +377,7 @@ export const SortableWorkspace = (props: {
             class="group/workspace relative"
             data-component="workspace-item"
             data-workspace={base64Encode(props.directory)}
+            data-active={active()}
           >
             <div class="flex items-center gap-1">
               <Show
@@ -392,6 +395,7 @@ export const SortableWorkspace = (props: {
                 }
               >
                 <div
+                  data-slot="workspace-edit-row"
                   class={`flex items-center justify-between w-full pl-2 py-1.5 rounded-md transition-[padding] duration-200 ${
                     menu.open ? "pr-16" : "pr-2"
                   } group-hover/workspace:pr-16 group-focus-within/workspace:pr-16`}
@@ -466,6 +470,7 @@ export const LocalWorkspace = (props: {
 
   return (
     <div
+      data-slot="sidebar-local-sessions"
       ref={(el) => props.ctx.setScrollContainerRef(el, props.mobile)}
       class="size-full flex flex-col py-2 overflow-y-auto no-scrollbar [overflow-anchor:none]"
     >

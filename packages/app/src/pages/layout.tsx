@@ -65,6 +65,12 @@ import { ConstrainDragXAxis, getDraggableId } from "@/utils/solid-dnd"
 import { DebugBar } from "@/components/debug-bar"
 import { HelpButton } from "@/components/help-button"
 import { Titlebar, type TitlebarUpdate } from "@/components/titlebar"
+import { WorkspaceSidebarResize } from "@/components/workspace-sidebar-resize"
+import {
+  SessionNavigationProvider,
+  SessionNavigationToggle,
+  WorkspaceSessionSidebar,
+} from "@/components/session-navigation"
 import { useDirectoryPicker } from "@/components/directory-picker"
 import { ServerConnection, useServer } from "@/context/server"
 import { useLanguage, type Locale } from "@/context/language"
@@ -91,7 +97,7 @@ import {
 } from "./layout/sidebar-workspace"
 import { ProjectDragOverlay, SortableProject, type ProjectSidebarContext } from "./layout/sidebar-project"
 import { SidebarContent } from "./layout/sidebar-shell"
-
+import "./layout/shell-workspace.css"
 
 export default function Layout(props: ParentProps) {
   const serverSDK = useServerSDK()
@@ -2074,6 +2080,8 @@ export default function Layout(props: ParentProps) {
 
     return (
       <div
+        data-component="sidebar-project-panel"
+        data-merged={merged()}
         classList={{
           "flex flex-col min-h-0 min-w-0 box-border rounded-tl-[12px] px-3": true,
           "border border-b-0 border-border-weak-base": !merged(),
@@ -2110,8 +2118,11 @@ export default function Layout(props: ParentProps) {
         >
           {(project) => (
             <>
-              <div class="shrink-0 pl-1 py-1">
-                <div class="group/project flex items-start justify-between gap-2 py-2 pl-2 pr-0">
+              <div data-slot="sidebar-project-header" class="shrink-0 pl-1 py-1">
+                <div
+                  data-slot="sidebar-project-heading"
+                  class="group/project flex items-start justify-between gap-2 py-2 pl-2 pr-0"
+                >
                   <div class="flex flex-col min-w-0">
                     <InlineEditor
                       id={`project:${projectId()}`}
@@ -2134,7 +2145,10 @@ export default function Layout(props: ParentProps) {
                         transform: "translate3d(52px, 0, 0)",
                       }}
                     >
-                      <span class="text-12-regular text-text-base truncate select-text">
+                      <span
+                        data-slot="sidebar-project-path"
+                        class="text-12-regular text-text-base truncate select-text"
+                      >
                         {worktree().replace(homedir(), "~")}
                       </span>
                     </Tooltip>
@@ -2211,7 +2225,7 @@ export default function Layout(props: ParentProps) {
                   when={workspacesEnabled()}
                   fallback={
                     <>
-                      <div class="shrink-0 py-4">
+                      <div data-slot="sidebar-primary-action" class="shrink-0 py-4">
                         <Button
                           size="large"
                           icon="new-session"
@@ -2237,7 +2251,7 @@ export default function Layout(props: ParentProps) {
                   }
                 >
                   <>
-                    <div class="shrink-0 py-4">
+                    <div data-slot="sidebar-primary-action" class="shrink-0 py-4">
                       <Button
                         size="large"
                         icon="plus-small"
@@ -2259,6 +2273,7 @@ export default function Layout(props: ParentProps) {
                         <DragDropSensors />
                         <ConstrainDragXAxis />
                         <div
+                          data-slot="sidebar-workspace-list"
                           ref={(el) => {
                             if (!panelProps.mobile) scrollContainerRef = el
                           }}
@@ -2359,21 +2374,37 @@ export default function Layout(props: ParentProps) {
     <Show
       when={!newDesign()}
       fallback={
-        <div class="relative bg-v2-background-bg-deep flex-1 min-h-0 min-w-0 flex flex-col select-none [&_input]:select-text [&_textarea]:select-text [&_[contenteditable]]:select-text">
-          {autoselecting() ?? ""}
-          <Titlebar update={titlebarUpdate} />
-          <main class="flex-1 min-h-0 min-w-0 overflow-x-hidden flex flex-col items-start contain-strict">
-            <Show when={!autoselecting.loading} fallback={<div class="size-full" />}>
-              {props.children}
-            </Show>
-          </main>
-          {import.meta.env.DEV && import.meta.env.VITE_DISABLE_DEBUG_BAR !== "1" && <DebugBar />}
-          <HelpButton />
-          <ToastRegion v2={newDesign()} />
-        </div>
+        <SessionNavigationProvider>
+          <div
+            data-component="workspace-shell"
+            data-design="v2"
+            class="relative bg-v2-background-bg-deep flex-1 min-h-0 min-w-0 flex flex-col select-none [&_input]:select-text [&_textarea]:select-text [&_[contenteditable]]:select-text"
+          >
+            {autoselecting() ?? ""}
+            <Titlebar update={titlebarUpdate} sessionNavigation={<SessionNavigationToggle />} />
+            <WorkspaceSidebarResize>
+              <WorkspaceSessionSidebar onOpenSettings={openSettings} />
+              <main
+                data-slot="workspace-main"
+                class="flex-1 min-h-0 min-w-0 overflow-x-hidden flex flex-col items-start contain-strict"
+              >
+                <Show when={!autoselecting.loading} fallback={<div class="size-full" />}>
+                  {props.children}
+                </Show>
+              </main>
+            </WorkspaceSidebarResize>
+            {import.meta.env.DEV && import.meta.env.VITE_DISABLE_DEBUG_BAR !== "1" && <DebugBar />}
+            <HelpButton />
+            <ToastRegion v2={newDesign()} />
+          </div>
+        </SessionNavigationProvider>
       }
     >
-      <div class="relative bg-background-base flex-1 min-h-0 min-w-0 flex flex-col select-none [&_input]:select-text [&_textarea]:select-text [&_[contenteditable]]:select-text">
+      <div
+        data-component="workspace-shell"
+        data-design="legacy"
+        class="relative bg-background-base flex-1 min-h-0 min-w-0 flex flex-col select-none [&_input]:select-text [&_textarea]:select-text [&_[contenteditable]]:select-text"
+      >
         {autoselecting() ?? ""}
         <Titlebar update={titlebarUpdate} />
         <Show when={updateVersion() !== undefined}>
@@ -2435,6 +2466,7 @@ export default function Layout(props: ParentProps) {
 
               <div class="xl:hidden">
                 <div
+                  data-slot="sidebar-mobile-overlay"
                   classList={{
                     "fixed inset-x-0 top-10 bottom-0 z-40 transition-opacity duration-200": true,
                     "opacity-100 pointer-events-auto": layout.mobileSidebar.opened(),
@@ -2471,6 +2503,7 @@ export default function Layout(props: ParentProps) {
                 }}
               >
                 <main
+                  data-slot="workspace-main"
                   classList={{
                     "size-full overflow-x-hidden flex flex-col items-start contain-strict border-t border-border-weak-base bg-background-base xl:border-l xl:rounded-tl-[12px]": true,
                   }}

@@ -66,6 +66,7 @@ export const SettingsModelsV2: Component = () => {
               size="small"
               class="settings-v2-tab-search-clear"
               icon={<IconV2 name="close" size="large" class="text-v2-icon-icon-muted" />}
+              aria-label={language.t("common.clear")}
               onClick={() => list.clear()}
             />
           </Show>
@@ -110,7 +111,7 @@ export const SettingsModelsV2: Component = () => {
                       {(item) => {
                         const key = { providerID: item.provider.id, modelID: item.id }
                         return (
-                          <SettingsRowV2 title={item.name} description="">
+                          <SettingsRowV2 title={item.name} description={<span title={item.id}>{item.id}</span>}>
                             <div>
                               <Switch
                                 checked={models.visible(key)}

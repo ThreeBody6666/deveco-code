@@ -157,9 +157,12 @@ export const SettingsProvidersV2: Component = () => {
                         height={PROVIDER_ICON_SIZE}
                         class="settings-v2-provider-icon shrink-0"
                       />
-                      <div class="settings-v2-provider-main">
-                        <span class="settings-v2-provider-name truncate">{item.name}</span>
-                        <Tag>{type(item)}</Tag>
+                      <div class="settings-v2-provider-copy">
+                        <div class="settings-v2-provider-main">
+                          <span class="settings-v2-provider-name truncate">{item.name}</span>
+                          <Tag>{type(item)}</Tag>
+                        </div>
+                        <code class="settings-v2-provider-id">{item.id}</code>
                       </div>
                     </div>
                     <Show
@@ -170,7 +173,7 @@ export const SettingsProvidersV2: Component = () => {
                         </span>
                       }
                     >
-                      <div class="flex items-center gap-2">
+                      <div class="settings-v2-provider-actions">
                         <Show when={isConfigCustom(item.id)}>
                           <ButtonV2
                             size="normal"
@@ -178,13 +181,19 @@ export const SettingsProvidersV2: Component = () => {
                             onClick={() => {
                               const config = serverSync().data.config.provider?.[item.id]
                               if (!config) return
-                              dialog.show(() => <DialogCustomProvider back="close" provider={{ providerID: item.id, config }} />)
+                              dialog.show(() => (
+                                <DialogCustomProvider back="close" provider={{ providerID: item.id, config }} />
+                              ))
                             }}
                           >
                             {language.t("common.edit")}
                           </ButtonV2>
                         </Show>
-                        <ButtonV2 size="normal" variant="ghost-muted" onClick={() => void disconnect(item.id, item.name)}>
+                        <ButtonV2
+                          size="normal"
+                          variant="ghost-muted"
+                          onClick={() => void disconnect(item.id, item.name)}
+                        >
                           {language.t("common.disconnect")}
                         </ButtonV2>
                       </div>

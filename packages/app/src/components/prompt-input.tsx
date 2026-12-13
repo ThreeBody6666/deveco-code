@@ -1385,7 +1385,7 @@ export const PromptInput: Component<PromptInputProps> = (props) => {
 
   const designPlaceholder = () => {
     if (store.mode === "shell") return placeholder()
-    return "Ask anything, / for commands, @ for context..."
+    return language.t("prompt.placeholder.design")
   }
 
   const modelControlState = createMemo<ComposerModelControlState>(() => ({
@@ -1598,8 +1598,8 @@ export const PromptInput: Component<PromptInputProps> = (props) => {
                   </div>
                 </div>
               </div>
-              <div class="flex h-11 items-center px-2">
-                <div class="flex min-w-0 flex-1 items-center gap-0">
+              <div data-slot="prompt-toolbar" class="flex h-11 items-center px-2">
+                <div data-slot="prompt-tools" class="flex min-w-0 flex-1 items-center gap-0">
                   {fileAttachmentInput()}
                   <TooltipKeybind
                     placement="top"
@@ -1679,7 +1679,7 @@ export const PromptInput: Component<PromptInputProps> = (props) => {
               </div>
             </DockShellForm>
             <Show when={newSession() && selectedProject()}>
-              <div class="flex h-7 min-w-0 items-center gap-0 px-2">
+              <div data-slot="session-project-picker" class="flex h-7 min-w-0 items-center gap-0 px-2">
                 <ComposerPicker state={projectPickerState()} />
               </div>
             </Show>

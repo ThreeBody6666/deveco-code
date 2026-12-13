@@ -68,6 +68,7 @@ import { Persist, persisted } from "@/utils/persist"
 import { extractPromptFromParts } from "@/utils/prompt"
 import { formatServerError } from "@/utils/server-errors"
 import { useUsageExceededDialogs } from "./session/usage-exceeded-dialogs"
+import "./session/session-workspace.css"
 
 type FollowupItem = FollowupDraft & { id: string }
 type FollowupEdit = Pick<FollowupItem, "id" | "prompt" | "context">
@@ -1559,10 +1560,16 @@ export default function Page() {
   )
 
   return (
-    <div class="relative size-full overflow-hidden flex flex-col">
+    <div
+      data-component="session-workspace"
+      data-workspace-design={newSessionDesign() ? "codex" : undefined}
+      data-conversation-centered={centered()}
+      class="relative size-full overflow-hidden flex flex-col"
+    >
       {sessionSync() ?? ""}
       <SessionHeader />
       <div
+        data-slot="workspace-stage"
         class="flex-1 min-h-0 flex flex-col md:flex-row "
         classList={{
           "gap-2 p-2": settings.general.newLayoutDesigns(),
@@ -1594,6 +1601,7 @@ export default function Page() {
         </Show>
 
         <div
+          data-slot="workspace-conversation"
           classList={{
             "@container relative shrink-0 flex flex-col min-h-0 h-full flex-1 md:flex-none transition-[width]": true,
             "duration-[240ms] ease-[cubic-bezier(0.22,1,0.36,1)] will-change-[width] motion-reduce:transition-none":
@@ -1604,6 +1612,7 @@ export default function Page() {
           }}
         >
           <div
+            data-slot="workspace-conversation-surface"
             classList={{
               "flex-1 min-h-0 flex flex-col bg-background-stronger": true,
               "rounded-[10px] overflow-hidden": settings.general.newLayoutDesigns(),

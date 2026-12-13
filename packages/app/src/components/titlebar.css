@@ -1,46 +1,109 @@
-@keyframes titlebar-tab-fade-left {
-  from {
-    visibility: hidden;
+[data-component="app-titlebar"] {
+  --titlebar-background: var(--workspace-sidebar, var(--v2-background-bg-deep));
+  --titlebar-ink: var(--workspace-ink, var(--v2-text-text-base));
+  --titlebar-muted: var(--workspace-muted, var(--v2-text-text-faint));
+  --titlebar-hover: var(--workspace-hover, var(--v2-background-bg-layer-02));
+  --titlebar-line: var(--workspace-line, var(--v2-border-border-muted));
+  height: 44px;
+  background: var(--titlebar-background);
+  color: var(--titlebar-ink);
+  box-shadow: inset 0 -1px 0 var(--titlebar-line);
+
+  .titlebar-icon {
+    min-height: 30px;
+    border-radius: 6px;
+    color: var(--titlebar-muted);
   }
-  to {
-    visibility: visible;
+
+  .titlebar-icon:hover {
+    color: var(--titlebar-ink);
+    background: var(--titlebar-hover);
+  }
+
+  [data-slot="titlebar-channel"] {
+    flex-shrink: 0;
+    padding: 1px 5px;
+    border: 1px solid var(--titlebar-line);
+    border-radius: 4px;
+    background: transparent;
+    color: var(--titlebar-muted);
+    font-size: 9px;
+    line-height: 14px;
+    letter-spacing: 0.04em;
+  }
+
+  [data-tauri-decorum-tb] {
+    align-self: stretch;
+    height: 100%;
   }
 }
 
-@keyframes titlebar-tab-fade-right {
-  from {
-    visibility: visible;
+[data-component="app-titlebar"][data-design="v2"] {
+  background: transparent;
+  box-shadow: none;
+
+  .titlebar-v2-content {
+    padding-block: 0;
+    gap: 8px;
   }
-  to {
-    visibility: hidden;
+
+  .workspace-wordmark {
+    display: flex;
+    min-width: 0;
+    align-items: center;
+    gap: 9px;
+    padding-inline: 4px;
+    font-size: 14px;
+    font-weight: 630;
+    letter-spacing: -0.035em;
+    white-space: nowrap;
+  }
+
+  .workspace-wordmark > span:last-child {
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .workspace-history {
+    display: flex;
+    margin-left: 12px;
+    gap: 2px;
+    app-region: no-drag;
+  }
+
+  .workspace-history button {
+    display: grid;
+    place-items: center;
+    width: 28px;
+    height: 28px;
+    border-radius: 8px;
+    color: var(--titlebar-ink);
+  }
+
+  .workspace-history button:disabled {
+    opacity: 0.35;
+  }
+
+  .workspace-history button:hover:enabled {
+    background: var(--titlebar-hover);
+  }
+
+  @media (max-width: 760px) {
+    .workspace-history {
+      display: none;
+    }
+  }
+
+  [data-action="open-session-navigation"] {
+    flex-shrink: 0;
+    width: 32px;
+    height: 32px;
   }
 }
 
-/* The narrow ranges preserve the binary thresholds of scrollLeft > 0 and
-   remaining scroll distance > 1px. Hidden defaults make an inactive timeline
-   (no overflow) a no-op. Unsupported browsers also degrade to no fades. */
-[data-slot="titlebar-tabs"] {
-  timeline-scope: --titlebar-tabs-scroll;
-
-  [data-slot^="titlebar-tabs-fade-"] {
-    visibility: hidden;
-  }
-}
-
-@supports (animation-timeline: --titlebar-tabs-scroll) and (timeline-scope: --titlebar-tabs-scroll) {
-  [data-slot="titlebar-tabs-scroll"] {
-    scroll-timeline: --titlebar-tabs-scroll x;
-  }
-
-  [data-slot="titlebar-tabs-fade-left"] {
-    animation: titlebar-tab-fade-left linear both;
-    animation-timeline: --titlebar-tabs-scroll;
-    animation-range: 0 0.1px;
-  }
-
-  [data-slot="titlebar-tabs-fade-right"] {
-    animation: titlebar-tab-fade-right linear both;
-    animation-timeline: --titlebar-tabs-scroll;
-    animation-range: calc(100% - 1.1px) calc(100% - 1px);
+@media (max-width: 640px) {
+  [data-component="app-titlebar"][data-design="v2"] .titlebar-v2-content {
+    gap: 4px;
+    padding-inline: 8px;
   }
 }

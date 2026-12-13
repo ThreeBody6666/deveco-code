@@ -707,7 +707,7 @@ async function navigateToSession(page: Page, directory: string, sessionId: strin
 
 async function switchTitlebarSession(page: Page, sessionID: string, title: string) {
   const href = `/${base64Encode(fixture.directory)}/session/${sessionID}`
-  const tab = page.locator(`[data-slot="titlebar-tabs"] a[href="${href}"]`).first()
+  const tab = page.locator(`[data-slot="open-session-list"] a[href="${href}"]`).first()
   await expect(tab).toBeVisible()
   await tab.click()
   await expectSessionTitle(page, title)

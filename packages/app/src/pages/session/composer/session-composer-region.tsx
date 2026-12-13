@@ -215,12 +215,14 @@ export function SessionComposerRegion(props: {
     <div
       ref={props.setPromptDockRef}
       data-component="session-prompt-dock"
+      data-placement={props.placement ?? "dock"}
       classList={{
         "w-full flex flex-col justify-center items-center pointer-events-none": true,
         "shrink-0 pb-3 bg-background-stronger": props.placement !== "inline",
       }}
     >
       <div
+        data-slot="session-prompt-container"
         classList={{
           "w-full pointer-events-auto": true,
           "px-3": props.placement !== "inline",

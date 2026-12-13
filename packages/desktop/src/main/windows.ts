@@ -44,7 +44,7 @@ let relaunchHandler = () => {
 }
 const titlebarThemes = new WeakMap<BrowserWindow, Partial<TitlebarTheme>>()
 const pinchZoomEnabled = new WeakMap<BrowserWindow, boolean>()
-const titlebarHeight = 40
+const titlebarHeight = 44
 const maxZoomLevel = 10
 const minZoomLevel = 0.2
 

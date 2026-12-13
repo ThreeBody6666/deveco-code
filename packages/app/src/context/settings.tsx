@@ -68,6 +68,7 @@ const terminalFallback =
 
 const monoBase = monoFallback
 const sansBase = sansFallback
+const workspaceBase = '"Inter", "HarmonyOS Sans SC", "PingFang SC", "Noto Sans SC", "Microsoft YaHei UI", sans-serif'
 const terminalBase = terminalFallback
 
 function input(font: string | undefined) {
@@ -175,6 +176,7 @@ export const { use: useSettings, provider: SettingsProvider } = createSimpleCont
       const root = document.documentElement
       root.style.setProperty("--font-family-mono", monoFontFamily(store.appearance?.mono))
       root.style.setProperty("--font-family-sans", sansFontFamily(store.appearance?.sans))
+      root.style.setProperty("--workspace-font", stack(store.appearance?.sans, workspaceBase))
     })
 
     createEffect(() => {

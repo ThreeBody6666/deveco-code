@@ -7,6 +7,7 @@ import { useServerSync } from "./server-sync"
 import { useServerSDK } from "./server-sdk"
 import { ServerConnection, useServer } from "./server"
 import { usePlatform } from "./platform"
+import { useSettings } from "./settings"
 import { Project } from "@opencode-ai/sdk/v2"
 import { Persist, persisted, removePersisted } from "@/utils/persist"
 import { decode64 } from "@/utils/base64"
@@ -146,6 +147,7 @@ export const { use: useLayout, provider: LayoutProvider } = createSimpleContext(
   name: "Layout",
   gate: false,
   init: () => {
+    const settings = useSettings()
     const serverSdk = useServerSDK()
     const serverSync = useServerSync()
     const server = useServer()
@@ -253,6 +255,7 @@ export const { use: useLayout, provider: LayoutProvider } = createSimpleContext(
         sidebar: {
           opened: false,
           width: DEFAULT_SIDEBAR_WIDTH,
+          workspaceWidth: undefined as number | undefined,
           workspaces: {} as Record<string, boolean>,
           workspacesDefault: false,
         },
@@ -262,7 +265,7 @@ export const { use: useLayout, provider: LayoutProvider } = createSimpleContext(
         },
         review: {
           diffStyle: "split" as ReviewDiffStyle,
-          panelOpened: true,
+          panelOpened: !settings.general.newLayoutDesigns(),
         },
         fileTree: {
           opened: false,
@@ -614,6 +617,10 @@ export const { use: useLayout, provider: LayoutProvider } = createSimpleContext(
         width: createMemo(() => store.sidebar.width),
         resize(width: number) {
           setStore("sidebar", "width", width)
+        },
+        workspaceWidth: () => store.sidebar.workspaceWidth,
+        resizeWorkspace(width?: number) {
+          setStore("sidebar", "workspaceWidth", width)
         },
         workspaces(directory: string) {
           return () => store.sidebar.workspaces[directory] ?? store.sidebar.workspacesDefault ?? false

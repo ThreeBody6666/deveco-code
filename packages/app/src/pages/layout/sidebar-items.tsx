@@ -41,7 +41,7 @@ export const ProjectIcon = (props: {
   const name = createMemo(() => props.project.name || getFilename(props.project.worktree))
 
   return (
-    <div class={`relative size-8 shrink-0 rounded ${props.class ?? ""}`}>
+    <div data-component="sidebar-project-icon" class={`relative size-8 shrink-0 rounded ${props.class ?? ""}`}>
       <div class="size-full rounded overflow-clip">
         <Avatar
           fallback={name()}
@@ -105,6 +105,8 @@ const SessionRow = (props: {
 
   return (
     <A
+      data-slot="sidebar-session-link"
+      data-dense={!!props.dense}
       href={`/${props.slug}/session/${props.session.id}`}
       class={`flex items-center gap-2 min-w-0 w-full text-left focus:outline-none ${props.dense ? "py-0.5" : "py-1"}`}
       onPointerDown={props.warmPress}
@@ -116,6 +118,7 @@ const SessionRow = (props: {
     >
       <Show when={props.isWorking() || props.hasPermissions() || props.hasError() || props.unseenCount() > 0}>
         <div
+          data-slot="sidebar-session-status"
           class="shrink-0 size-6 flex items-center justify-center"
           style={{ color: props.tint() ?? "var(--icon-interactive-base)" }}
         >
@@ -208,6 +211,8 @@ export const SessionItem = (props: SessionItemProps): JSX.Element => {
   return (
     <>
       <div
+        data-component="sidebar-session"
+        data-dense={!!props.dense}
         data-session-id={props.session.id}
         class="group/session relative w-full min-w-0 rounded-md cursor-default pr-3 transition-colors hover:bg-surface-raised-base-hover [&:has(:focus-visible)]:bg-surface-raised-base-hover has-[[data-expanded]]:bg-surface-raised-base-hover has-[.active]:bg-surface-base-active"
         style={{ "padding-left": `${8 + (props.level ?? 0) * 16}px` }}
@@ -233,6 +238,7 @@ export const SessionItem = (props: SessionItemProps): JSX.Element => {
 
           <Show when={!props.level}>
             <div
+              data-slot="sidebar-session-actions"
               class="shrink-0 overflow-hidden transition-[width,opacity]"
               classList={{
                 "w-6 opacity-100 pointer-events-auto": !!props.mobile,
@@ -282,6 +288,8 @@ export const NewSessionItem = (props: {
   const tooltip = () => props.mobile || !props.sidebarExpanded()
   const item = (
     <A
+      data-slot="sidebar-session-link"
+      data-dense={!!props.dense}
       href={`/${props.slug}/session`}
       end
       class={`flex items-center gap-2 min-w-0 w-full text-left focus:outline-none ${props.dense ? "py-0.5" : "py-1"}`}
@@ -298,7 +306,12 @@ export const NewSessionItem = (props: {
   )
 
   return (
-    <div class="group/session relative w-full min-w-0 rounded-md cursor-default transition-colors pl-2 pr-3 hover:bg-surface-raised-base-hover [&:has(:focus-visible)]:bg-surface-raised-base-hover has-[.active]:bg-surface-base-active">
+    <div
+      data-component="sidebar-session"
+      data-new="true"
+      data-dense={!!props.dense}
+      class="group/session relative w-full min-w-0 rounded-md cursor-default transition-colors pl-2 pr-3 hover:bg-surface-raised-base-hover [&:has(:focus-visible)]:bg-surface-raised-base-hover has-[.active]:bg-surface-base-active"
+    >
       <Show
         when={!tooltip()}
         fallback={
